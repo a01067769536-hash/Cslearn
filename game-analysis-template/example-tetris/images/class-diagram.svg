@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 960" width="1320" height="960" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <!-- Drop shadow for class boxes -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <!-- UML Markers -->
+    <!-- Composition: Filled Diamond (at source/whole) -->
+    <marker id="composition" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" orient="auto">
+      <polygon points="0,5 8,0 16,5 8,10" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+    </marker>
+
+    <!-- Association / Dependency: Open Arrowhead (at target) -->
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <polyline points="1,1 11,6 1,11" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Inheritance / Realization: Hollow Triangle (at target) -->
+    <marker id="hollow-triangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1320" height="960" fill="#f8fafc"/>
+
+  <!-- Title Header -->
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#0f172a">Tetris 클래스 다이어그램 (UML Class Diagram)</text>
+  <text x="40" y="70" font-size="13" fill="#475569">클래스 구조 및 관계(포함, 연관, 사용, 생성, 상속, 구현) 시각화</text>
+
+  <!-- ==================== RELATIONSHIPS (LINES) ==================== -->
+  <g stroke="#1e293b" stroke-width="1.6" fill="none">
+    <!-- 1. TetrisGame -> Board (Composition: 포함) -->
+    <!-- TetrisGame bottom-left (170, 295) -> down -> left -> Board top (125, 390) -->
+    <path d="M 170 295 L 170 345 L 125 345 L 125 390" marker-start="url(#composition)" marker-end="url(#open-arrow)"/>
+
+    <!-- 2. TetrisGame -> PieceBag (Composition: 포함) -->
+    <!-- TetrisGame bottom-center (285, 295) -> down -> right -> PieceBag top (385, 390) -->
+    <path d="M 285 295 L 285 345 L 385 345 L 385 390" marker-start="url(#composition)" marker-end="url(#open-arrow)"/>
+
+    <!-- 3. TetrisGame -> Tetromino (Association: 연관) -->
+    <!-- TetrisGame right-top (425, 165) -> Tetromino left-top (560, 165) -->
+    <path d="M 425 165 L 560 165" marker-end="url(#open-arrow)"/>
+
+    <!-- 4. TetrisGame -> IInputSource (Association: 연관) -->
+    <!-- TetrisGame right-bottom (425, 245) -> right -> down -> IInputSource left (980, 355) -->
+    <path d="M 425 245 L 490 245 L 490 355 L 980 355" marker-end="url(#open-arrow)"/>
+
+    <!-- 5. Board -> Tetromino (Dependency/Use: 사용) -->
+    <!-- Board right (230, 455) -> right -> up -> Tetromino bottom-left (605, 315) -->
+    <path d="M 230 455 L 250 455 L 250 370 L 605 370 L 605 315" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+
+    <!-- 6. PieceBag -> Tetromino (Dependency/Create: 생성) -->
+    <!-- PieceBag top-right (465, 390) -> up -> right -> Tetromino bottom-center (665, 315) -->
+    <path d="M 465 390 L 465 380 L 665 380 L 665 315" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+
+    <!-- 7. Concrete Shapes -> Tetromino (Inheritance: 상속) -->
+    <!-- Trunk from Tetromino bottom (735, 315) down to y=475, branching to 7 shapes -->
+    <path d="M 735 475 L 735 315" marker-end="url(#hollow-triangle)"/>
+    <path d="M 600 475 L 880 475"/>
+    <!-- Vertical stems to each shape -->
+    <path d="M 600 475 L 600 505"/>
+    <path d="M 740 475 L 740 505"/>
+    <path d="M 880 475 L 880 505"/>
+    <path d="M 735 475 L 735 615"/>
+    <path d="M 555 615 L 895 615"/>
+    <path d="M 555 615 L 555 645"/>
+    <path d="M 668 615 L 668 645"/>
+    <path d="M 782 615 L 782 645"/>
+    <path d="M 895 615 L 895 645"/>
+
+    <!-- 8. KeyboardInput -> IInputSource (Realization: 구현) -->
+    <!-- KeyboardInput top (1130, 505) -> IInputSource bottom (1130, 415) -->
+    <path d="M 1130 505 L 1130 415" stroke-dasharray="6,4" marker-end="url(#hollow-triangle)"/>
+
+    <!-- 9. IInputSource -> Command (Dependency/Use: 사용) -->
+    <!-- IInputSource top (1130, 305) -> Command bottom (1130, 235) -->
+    <path d="M 1130 305 L 1130 235" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  </g>
+
+  <!-- ==================== RELATIONSHIP LABELS ==================== -->
+  <g font-size="11.5" font-weight="600" fill="#334155">
+    <!-- TetrisGame -> Board -->
+    <rect x="115" y="313" width="50" height="20" rx="4" fill="#f8fafc"/>
+    <text x="140" y="327" text-anchor="middle">포함 (1)</text>
+
+    <!-- TetrisGame -> PieceBag -->
+    <rect x="315" y="313" width="50" height="20" rx="4" fill="#f8fafc"/>
+    <text x="340" y="327" text-anchor="middle">포함 (1)</text>
+
+    <!-- TetrisGame -> Tetromino -->
+    <rect x="448" y="141" width="90" height="20" rx="4" fill="#f8fafc"/>
+    <text x="493" y="155" text-anchor="middle">연관 (current)</text>
+
+    <!-- TetrisGame -> IInputSource -->
+    <rect x="520" y="331" width="76" height="20" rx="4" fill="#f8fafc"/>
+    <text x="558" y="345" text-anchor="middle">연관 (input)</text>
+
+    <!-- Board -> Tetromino -->
+    <rect x="262" y="348" width="66" height="19" rx="4" fill="#f8fafc"/>
+    <text x="295" y="362" text-anchor="middle">«사용»</text>
+
+    <!-- PieceBag -> Tetromino -->
+    <rect x="525" y="384" width="66" height="19" rx="4" fill="#f8fafc"/>
+    <text x="558" y="398" text-anchor="middle">«생성»</text>
+
+    <!-- Shapes -> Tetromino -->
+    <rect x="742" y="395" width="44" height="20" rx="4" fill="#f8fafc"/>
+    <text x="764" y="409" text-anchor="middle">상속</text>
+
+    <!-- KeyboardInput -> IInputSource -->
+    <rect x="1138" y="450" width="44" height="20" rx="4" fill="#f8fafc"/>
+    <text x="1160" y="464" text-anchor="middle">구현</text>
+
+    <!-- IInputSource -> Command -->
+    <rect x="1138" y="260" width="54" height="20" rx="4" fill="#f8fafc"/>
+    <text x="1165" y="274" text-anchor="middle">«사용»</text>
+  </g>
+
+  <!-- ==================== CLASS BOXES ==================== -->
+
+  <!-- 1. TetrisGame (Class) -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="100" width="385" height="195" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <path d="M 40 106 Q 40 100 46 100 L 419 100 Q 425 100 425 106 L 425 138 L 40 138 Z" fill="#dbeafe"/>
+    <line x1="40" y1="138" x2="425" y2="138" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="232.5" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">TetrisGame</text>
+    <!-- Fields -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#1e293b">
+      <text x="54" y="158">- board : Board</text>
+      <text x="54" y="175">- current : Tetromino</text>
+      <text x="54" y="192">- bag : PieceBag</text>
+      <text x="54" y="209">- input : IInputSource</text>
+      <text x="54" y="226">- commands, score, isOver</text>
+    </g>
+    <line x1="40" y1="236" x2="425" y2="236" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="54" y="255">+ Step() : void</text>
+      <text x="54" y="272">+ Apply(cmd : Command) : void</text>
+      <text x="54" y="288">+ TryMove(dx : int, dy : int) : bool</text>
+    </g>
+  </g>
+
+  <!-- 2. Board (Class) -->
+  <g filter="url(#shadow)">
+    <rect x="20" y="390" width="210" height="165" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <path d="M 20 396 Q 20 390 26 390 L 224 390 Q 230 390 230 396 L 230 426 L 20 426 Z" fill="#dbeafe"/>
+    <line x1="20" y1="426" x2="230" y2="426" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="125" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Board</text>
+    <!-- Fields -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#1e293b">
+      <text x="32" y="446">- cells : int[20, 10]</text>
+      <text x="32" y="464">- rowCount : int[20]</text>
+    </g>
+    <line x1="20" y1="476" x2="230" y2="476" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="32" y="496">+ CanPlace(p : Tetromino)</text>
+      <text x="32" y="514">+ Lock(p : Tetromino)</text>
+      <text x="32" y="532">+ ClearLines() : int</text>
+    </g>
+  </g>
+
+  <!-- 3. PieceBag (Class) -->
+  <g filter="url(#shadow)">
+    <rect x="275" y="390" width="225" height="165" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <path d="M 275 396 Q 275 390 281 390 L 494 390 Q 500 390 500 396 L 500 426 L 275 426 Z" fill="#dbeafe"/>
+    <line x1="275" y1="426" x2="500" y2="426" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="387.5" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">PieceBag</text>
+    <!-- Fields -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#1e293b">
+      <text x="287" y="446">- next : Queue&lt;Tetromino&gt;</text>
+      <text x="287" y="464">- rng : Random</text>
+    </g>
+    <line x1="275" y1="476" x2="500" y2="476" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="287" y="496">+ Next() : Tetromino</text>
+      <text x="287" y="514">+ Preview(n : int)</text>
+      <text x="287" y="532">- Refill() : void</text>
+    </g>
+  </g>
+
+  <!-- 4. Tetromino (Abstract Class) -->
+  <g filter="url(#shadow)">
+    <rect x="560" y="100" width="330" height="215" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <path d="M 560 106 Q 560 100 566 100 L 884 100 Q 890 100 890 106 L 890 152 L 560 152 Z" fill="#ccfbf1"/>
+    <line x1="560" y1="152" x2="890" y2="152" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="725" y="120" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f766e">«abstract»</text>
+    <text x="725" y="140" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="#115e59">Tetromino</text>
+    <!-- Fields -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#1e293b">
+      <text x="574" y="172">+ Kind : int  // 1~7</text>
+      <text x="574" y="189">+ X : int, Y : int</text>
+      <text x="574" y="206"># shape : int[,]</text>
+    </g>
+    <line x1="560" y1="216" x2="890" y2="216" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="574" y="236">+ Move(dx : int, dy : int) : void</text>
+      <text x="574" y="254">+ RotateCW() : void</text>
+      <text x="574" y="272">+ RotateCCW() : void</text>
+      <text x="574" y="290">+ GetCells() : IEnumerable&lt;(int, int)&gt;</text>
+    </g>
+  </g>
+
+  <!-- 5. 7 Concrete Tetromino Subclasses -->
+  <!-- Row 1: IShape, OShape, TShape -->
+  <g filter="url(#shadow)">
+    <!-- IShape -->
+    <rect x="540" y="505" width="120" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 540 511 Q 540 505 546 505 L 654 505 Q 660 505 660 511 L 660 537 L 540 537 Z" fill="#dbeafe"/>
+    <line x1="540" y1="537" x2="660" y2="537" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="600" y="526" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">IShape</text>
+    <text x="600" y="560" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ IShape()</text>
+
+    <!-- OShape -->
+    <rect x="680" y="505" width="120" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 680 511 Q 680 505 686 505 L 794 505 Q 800 505 800 511 L 800 537 L 680 537 Z" fill="#dbeafe"/>
+    <line x1="680" y1="537" x2="800" y2="537" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="740" y="526" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">OShape</text>
+    <text x="740" y="560" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ OShape()</text>
+
+    <!-- TShape -->
+    <rect x="820" y="505" width="120" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 820 511 Q 820 505 826 505 L 934 505 Q 940 505 940 511 L 940 537 L 820 537 Z" fill="#dbeafe"/>
+    <line x1="820" y1="537" x2="940" y2="537" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="880" y="526" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">TShape</text>
+    <text x="880" y="560" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ TShape()</text>
+  </g>
+
+  <!-- Row 2: SShape, ZShape, JShape, LShape -->
+  <g filter="url(#shadow)">
+    <!-- SShape -->
+    <rect x="505" y="645" width="100" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 505 651 Q 505 645 511 645 L 599 645 Q 605 645 605 651 L 605 677 L 505 677 Z" fill="#dbeafe"/>
+    <line x1="505" y1="677" x2="605" y2="677" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="555" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">SShape</text>
+    <text x="555" y="700" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ SShape()</text>
+
+    <!-- ZShape -->
+    <rect x="618" y="645" width="100" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 618 651 Q 618 645 624 645 L 712 645 Q 718 645 718 651 L 718 677 L 618 677 Z" fill="#dbeafe"/>
+    <line x1="618" y1="677" x2="718" y2="677" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="668" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">ZShape</text>
+    <text x="668" y="700" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ ZShape()</text>
+
+    <!-- JShape -->
+    <rect x="732" y="645" width="100" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 732 651 Q 732 645 738 645 L 826 645 Q 832 645 832 651 L 832 677 L 732 677 Z" fill="#dbeafe"/>
+    <line x1="732" y1="677" x2="832" y2="677" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="782" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">JShape</text>
+    <text x="782" y="700" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ JShape()</text>
+
+    <!-- LShape -->
+    <rect x="845" y="645" width="100" height="72" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    <path d="M 845 651 Q 845 645 851 645 L 939 645 Q 945 645 945 651 L 945 677 L 845 677 Z" fill="#dbeafe"/>
+    <line x1="845" y1="677" x2="945" y2="677" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="895" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">LShape</text>
+    <text x="895" y="700" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">+ LShape()</text>
+  </g>
+  <text x="725" y="740" text-anchor="middle" font-size="11.5" fill="#64748b">※ 각 서브클래스는 생성자에서 고유 Kind(1~7)와 shape 배열만 부모(Tetromino)에 전달</text>
+
+  <!-- 6. Command (Enumeration) -->
+  <g filter="url(#shadow)">
+    <rect x="980" y="100" width="300" height="135" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <path d="M 980 106 Q 980 100 986 100 L 1274 100 Q 1280 100 1280 106 L 1280 150 L 980 150 Z" fill="#fef3c7"/>
+    <line x1="980" y1="150" x2="1280" y2="150" stroke="#b45309" stroke-width="1.5"/>
+    <text x="1130" y="119" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b45309">«enumeration»</text>
+    <text x="1130" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Command</text>
+    <!-- Values -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#1e293b">
+      <text x="996" y="172">Left, Right, RotateCW,</text>
+      <text x="996" y="192">SoftDrop, HardDrop</text>
+    </g>
+  </g>
+
+  <!-- 7. IInputSource (Interface) -->
+  <g filter="url(#shadow)">
+    <rect x="980" y="305" width="300" height="110" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+    <path d="M 980 311 Q 980 305 986 305 L 1274 305 Q 1280 305 1280 311 L 1280 355 L 980 355 Z" fill="#ede9fe"/>
+    <line x1="980" y1="355" x2="1280" y2="355" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="1130" y="324" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6d28d9">«interface»</text>
+    <text x="1130" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">IInputSource</text>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="996" y="384">+ TryRead(out cmd : Command) : bool</text>
+    </g>
+  </g>
+
+  <!-- 8. KeyboardInput (Class) -->
+  <g filter="url(#shadow)">
+    <rect x="980" y="505" width="300" height="145" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <path d="M 980 511 Q 980 505 986 505 L 1274 505 Q 1280 505 1280 511 L 1280 541 L 980 541 Z" fill="#dbeafe"/>
+    <line x1="980" y1="541" x2="1280" y2="541" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="1130" y="528" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">KeyboardInput</text>
+    <!-- Fields -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="11.5" fill="#1e293b">
+      <text x="994" y="563">- keyMap : Dictionary&lt;ConsoleKey,</text>
+      <text x="1065" y="579">Command&gt;</text>
+    </g>
+    <line x1="980" y1="592" x2="1280" y2="592" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Methods -->
+    <g font-family="Consolas, 'Fira Code', monospace" font-size="12" fill="#0f172a">
+      <text x="994" y="618">+ TryRead(out cmd : Command) : bool</text>
+    </g>
+  </g>
+
+  <!-- ==================== LEGEND (범례) ==================== -->
+  <g transform="translate(40, 795)">
+    <rect x="0" y="0" width="1240" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">UML 표기법 범례 (Legend)</text>
+    <line x1="20" y1="36" x2="1220" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Color badges -->
+    <rect x="20" y="50" width="14" height="14" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/>
+    <text x="42" y="62" font-size="12" fill="#334155">일반 클래스 (Class)</text>
+
+    <rect x="200" y="50" width="14" height="14" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="222" y="62" font-size="12" fill="#334155">추상 클래스 («abstract»)</text>
+
+    <rect x="410" y="50" width="14" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+    <text x="432" y="62" font-size="12" fill="#334155">인터페이스 («interface»)</text>
+
+    <rect x="620" y="50" width="14" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    <text x="642" y="62" font-size="12" fill="#334155">열거형 («enumeration»)</text>
+
+    <!-- Line arrows -->
+    <g stroke="#1e293b" stroke-width="1.6" fill="none">
+      <!-- Composition -->
+      <line x1="20" y1="94" x2="80" y2="94" marker-start="url(#composition)" marker-end="url(#open-arrow)"/>
+      <!-- Association -->
+      <line x1="260" y1="94" x2="320" y2="94" marker-end="url(#open-arrow)"/>
+      <!-- Dependency -->
+      <line x1="500" y1="94" x2="560" y2="94" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+      <!-- Inheritance -->
+      <line x1="760" y1="94" x2="820" y2="94" marker-end="url(#hollow-triangle)"/>
+      <!-- Realization -->
+      <line x1="990" y1="94" x2="1050" y2="94" stroke-dasharray="6,4" marker-end="url(#hollow-triangle)"/>
+    </g>
+
+    <text x="90" y="98" font-size="12" fill="#334155">포함 (Composition)</text>
+    <text x="330" y="98" font-size="12" fill="#334155">연관 (Association)</text>
+    <text x="570" y="98" font-size="12" fill="#334155">의존 / 사용 · 생성 (Dependency)</text>
+    <text x="830" y="98" font-size="12" fill="#334155">상속 (Inheritance)</text>
+    <text x="1060" y="98" font-size="12" fill="#334155">구현 (Realization)</text>
+  </g>
+</svg>
